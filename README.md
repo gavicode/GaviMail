@@ -1,15 +1,33 @@
-<p align="center">
-  <img src="assets/cover.png" alt="Thunderbird-Outlook · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviMail" width="100%"></p>
 
-**🇺🇸 English** | [🇧🇷 Português](README.pt-BR.md)
+<h1 align="center">GaviMail</h1>
+<p align="center"><b>Migrates email and contacts between Thunderbird and Outlook, both ways.</b></p>
 
-# Thunderbird ⇄ Outlook
+<div align="center">
 
-[![CI](https://github.com/gavicode/Thunderbird-Outlook/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/Thunderbird-Outlook/actions/workflows/ci.yml)
+[![CI](https://github.com/gavicode/GaviMail/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/GaviMail/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)](https://www.microsoft.com/windows)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
+</div>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
+## ▶ See it working
+
+<a href="https://gavicode.github.io/assets/video/mail.mp4"><img src="assets/gavi/demo.gif" alt="GaviMail demo" width="100%"></a>
+
+<sub>Click to watch the full video · 100% fictional data</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | Switching email apps means losing history or doing it by hand. |
+| **What it does** | A tool that converts mailboxes and contacts both ways. |
+| **The result** | Migration without losing anything. |
+| **Who it's for** | IT teams switching a team's email client. |
 
 Bidirectional desktop & CLI utility to migrate **emails** and **address books (contacts)** between **Mozilla Thunderbird** and **Classic Microsoft Outlook** on Windows - preserving folder hierarchy, original received timestamps, sender headers, attachments, and embedded inline images.
 
