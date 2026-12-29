@@ -17,7 +17,7 @@ mover, preservando a pasta de origem intacta.
 """
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
 from pathlib import Path
 
 NOME_PASTA_RAIZ_THUNDERBIRD = "Importado do Outlook"
@@ -35,9 +35,11 @@ def caminho_longo(caminho: Path) -> Path:
 
 
 def thunderbird_esta_rodando() -> bool:
+    # caminho completo: sem ele, o Windows rodaria um "tasklist.exe" qualquer da pasta atual
+    tasklist = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "tasklist.exe")
     try:
-        resultado = subprocess.run(
-            ["tasklist", "/FI", "IMAGENAME eq thunderbird.exe"],
+        resultado = subprocess.run(  # nosec B603
+            [tasklist, "/FI", "IMAGENAME eq thunderbird.exe"],
             capture_output=True, text=True, timeout=10,
         )
         return "thunderbird.exe" in resultado.stdout.lower()
@@ -112,7 +114,7 @@ def importar_para_thunderbird(pasta_origem: Path, pasta_perfil: Path, progresso=
     total_arquivos = _contar_arquivos(pasta_origem) or 1
     _copiar_arvore(pasta_origem, pasta_sbd_destino, progresso, total_arquivos, mover=mover)
 
-    print(f"\nImportação concluída! Abra o Thunderbird (nesse mesmo perfil) e veja")
+    print("\nImportação concluída! Abra o Thunderbird (nesse mesmo perfil) e veja")
     print(f"'{nome_destino}' dentro de 'Pastas Locais'.")
     print("Se a pasta não aparecer de primeira, clique com o botão direito em 'Pastas")
     print("Locais' e escolha 'Gerenciar pastas e assinaturas' (ou reinicie o Thunderbird).")

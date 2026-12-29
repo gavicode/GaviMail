@@ -8,11 +8,14 @@ Thank you for your interest in improving **Thunderbird ⇄ Outlook**!
    ```bash
    git checkout -b feat/your-change
    ```
-2. Make focused changes and add/update unit tests in `tests/` whenever touching parsing or conversion logic (such as `vcard_util.py`).
+2. Make focused changes. **Every change in behavior comes with a test** in `tests/` whenever it can run without Outlook, and every bug fixed gets a test that failed before the fix.
 3. Verify locally before opening a Pull Request:
    ```bash
    python -m compileall -q .
    python -m unittest discover -s tests -v
+   pip install ruff bandit
+   ruff check .
+   bandit -q -r . -x ./tests -s B110
    ```
 4. Open a Pull Request describing:
    - What problem your change solves

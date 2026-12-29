@@ -31,6 +31,8 @@ def _escapar(texto):
         .replace("\\", "\\\\")
         .replace(",", "\\,")
         .replace(";", "\\;")
+        .replace("\r\n", "\n")
+        .replace("\r", "\n")
         .replace("\n", "\\n")
     )
 
@@ -52,6 +54,23 @@ def _desescapar(texto):
             resultado.append(texto[i])
             i += 1
     return "".join(resultado)
+
+
+def _partes(valor):
+    """Separa um campo composto nos ';' de verdade, sem cortar num ';' que faz parte do texto."""
+    partes = [""]
+    i = 0
+    while i < len(valor):
+        if valor[i] == "\\" and i + 1 < len(valor):
+            partes[-1] += valor[i : i + 2]
+            i += 2
+            continue
+        if valor[i] == ";":
+            partes.append("")
+        else:
+            partes[-1] += valor[i]
+        i += 1
+    return [_desescapar(parte) for parte in partes]
 
 
 def contato_vazio():
@@ -145,10 +164,11 @@ def vcard_para_contato(texto_vcard: str) -> dict:
         partes_chave = chave_completa.split(";")
         nome_campo = partes_chave[0].upper()
         parametros = ";".join(partes_chave[1:]).upper()
+        composto = _partes(valor)
         valor = _desescapar(valor)
 
         if nome_campo == "N":
-            campos_n = valor.split(";")
+            campos_n = composto
             if len(campos_n) >= 2:
                 c["sobrenome"], c["nome"] = campos_n[0], campos_n[1]
         elif nome_campo == "FN":
@@ -170,14 +190,14 @@ def vcard_para_contato(texto_vcard: str) -> dict:
             else:
                 c["tel_comercial"] = valor
         elif nome_campo == "ORG":
-            campos_org = valor.split(";")
+            campos_org = composto
             c["empresa"] = campos_org[0] if campos_org else ""
             if len(campos_org) > 1:
                 c["departamento"] = campos_org[1]
         elif nome_campo == "TITLE":
             c["cargo"] = valor
         elif nome_campo == "ADR":
-            campos_adr = (valor.split(";") + [""] * 7)[:7]
+            campos_adr = (composto + [""] * 7)[:7]
             _, _, rua, cidade, estado, cep, pais = campos_adr
             if "HOME" in parametros:
                 c["endereco_res"], c["cidade_res"], c["estado_res"], c["cep_res"], c["pais_res"] = (

@@ -94,7 +94,7 @@ def carregar_mapa_contas(pasta_perfil: Path):
     identidades = {}
     contas = {}
 
-    with open(caminho_prefs, "r", encoding="utf-8", errors="replace") as f:
+    with open(caminho_prefs, encoding="utf-8", errors="replace") as f:
         for linha in f:
             if not linha.startswith('user_pref("mail.'):
                 continue

@@ -48,6 +48,25 @@ class TestVCardUtil(unittest.TestCase):
         parsed = vcard_util.vcard_para_contato(vcf)
         self.assertEqual(parsed, original)
 
+    def test_semicolon_inside_a_field_is_not_a_separator(self):
+        original = {
+            **vcard_util.contato_vazio(),
+            "nome": "Ana; Maria",
+            "sobrenome": "Lima\\;",
+            "nome_exibicao": "Ana",
+            "empresa": "Loja; Filial",
+            "departamento": "Vendas",
+            "endereco_com": "Rua A; sala 2",
+            "cidade_com": "Campinas",
+        }
+        self.assertEqual(vcard_util.vcard_para_contato(vcard_util.contato_para_vcard(original)), original)
+
+    def test_line_break_in_a_field_does_not_create_another_field(self):
+        for quebra in ("\r", "\n", "\r\n"):
+            vcf = vcard_util.contato_para_vcard({"nome": f"Ana{quebra}EMAIL:outro@example.com"})
+            self.assertNotIn("\r", vcf.replace("\r\n", ""))
+            self.assertEqual(vcard_util.vcard_para_contato(vcf)["email1"], "")
+
     def test_display_name_fallbacks(self):
         vcf_name = vcard_util.contato_para_vcard({"nome": "Ana", "sobrenome": "Lima"})
         self.assertIn("FN:Ana Lima\r\n", vcf_name)

@@ -6,8 +6,6 @@ existem.
 
 Requisitos: Outlook CLÁSSICO instalado e configurado, pywin32.
 """
-import sys
-import tempfile
 from pathlib import Path
 
 import pythoncom
